@@ -91,8 +91,8 @@ export function ParallaxHero({ framesReady }: ParallaxHeroProps) {
             {siteConfig.introLine}
           </p>
           <h1 className="display-font leading-[0.92] text-foreground text-[14vw] sm:text-[10vw] md:text-[7.5vw] lg:text-[6.5vw]">
-            <span className="block">OpenMind</span>
-            <span className="block text-primary">Community</span>
+            <span className="block">Friedrich</span>
+            <span className="block text-primary">Dikuwa</span>
           </h1>
 
           {/* Skill highlights */}
