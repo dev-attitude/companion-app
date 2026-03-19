@@ -6,11 +6,16 @@ export function About() {
       <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 md:gap-20">
         <div className="md:col-span-5 relative">
           <div className="aspect-[3/4] rounded-2xl overflow-hidden relative border border-border">
+            <img
+              src="/Friedrich.png"
+              alt="Portrait of Friedrich Dikuwa"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(135deg, oklch(0.74 0.18 55 / 0.5), oklch(0.14 0.005 60))",
+                  "linear-gradient(180deg, oklch(0.12 0.01 60 / 0.06), oklch(0.12 0.01 60 / 0.52) 72%, oklch(0.12 0.01 60 / 0.82))",
               }}
             />
             <div className="absolute inset-0 grid-bg opacity-30" />

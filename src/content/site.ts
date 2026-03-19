@@ -40,9 +40,9 @@ export const siteConfig = {
 
   // Social
   social: {
-    youtube: "#",
-    instagram: "#",
-    twitter: "#",
+    youtube: "https://www.youtube.com/@growthcodinghub",
+    instagram: "https://www.instagram.com/__friedrich.sr/",
+    twitter: "https://x.com/hackeh_1",
   },
 
   // About section
