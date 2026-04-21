@@ -70,29 +70,7 @@ export function ParallaxHero({ framesReady }: ParallaxHeroProps) {
         <div className="absolute inset-0 vignette" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/80 pointer-events-none" />
 
-        {/* Top bar */}
-        <div className="absolute top-0 left-0 right-0 z-20 px-6 md:px-12 pt-6 md:pt-8 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-md bg-primary grid place-items-center accent-glow">
-              <span className="text-primary-foreground font-black text-sm">O</span>
-            </div>
-            <span className="display-font text-base md:text-lg tracking-tight">
-              OpenMind
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.22em] text-foreground/70">
-            <a href="#about" className="hover:text-primary transition-colors">About</a>
-            <a href="#paths" className="hover:text-primary transition-colors">Paths</a>
-            <a href="#community" className="hover:text-primary transition-colors">Community</a>
-            <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
-          </nav>
-          <a
-            href="#join"
-            className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-primary-glow transition-colors accent-glow"
-          >
-            Join Now
-          </a>
-        </div>
+        {/* Top bar moved to fixed Navbar */}
 
         {/* LEFT: Identity block */}
         <div className="absolute left-6 md:left-12 top-[18%] md:top-[22%] z-10 max-w-[640px] animate-fade-in-up">
