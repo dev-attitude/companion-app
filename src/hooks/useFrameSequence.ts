@@ -24,8 +24,8 @@ export function useFrameSequence(
     for (let i = 0; i < total; i++) {
       const img = new Image();
       img.decoding = "async";
-      // @ts-expect-error fetchPriority is valid but not in TS lib yet
-      img.fetchPriority = i < 12 ? "high" : "low";
+      (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority =
+        i < 12 ? "high" : "low";
       img.src = baseUrl + pattern(i);
       const finalize = () => {
         if (typeof img.decode === "function") {
