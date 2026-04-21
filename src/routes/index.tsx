@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { siteConfig } from "@/content/site";
 import { useFrameSequence } from "@/hooks/useFrameSequence";
 import { Loader } from "@/components/Loader";
+import { Navbar } from "@/components/Navbar";
 import { ParallaxHero } from "@/components/ParallaxHero";
 import { About } from "@/components/sections/About";
 import { Paths } from "@/components/sections/Paths";
@@ -41,6 +42,7 @@ function Index() {
   return (
     <main className="relative bg-background text-foreground">
       <Loader progress={progress} done={done} />
+      <Navbar />
       <ParallaxHero framesReady={done} />
       <About />
       <Paths />
