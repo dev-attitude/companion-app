@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useFrameSequence(baseUrl: string, total: number, pattern: (i: number) => string) {
+export function useFrameSequence(
+  baseUrl: string,
+  total: number,
+  pattern: (i: number) => string
+) {
   const [loaded, setLoaded] = useState(0);
   const [done, setDone] = useState(false);
   const imagesRef = useRef<HTMLImageElement[]>([]);
 
   useEffect(() => {
     let cancelled = false;
-    const imgs: HTMLImageElement[] = [];
+    const imgs: HTMLImageElement[] = new Array(total);
     let count = 0;
 
-    const onOne = () => {
+    const bump = () => {
       if (cancelled) return;
       count += 1;
       setLoaded(count);
@@ -20,10 +24,23 @@ export function useFrameSequence(baseUrl: string, total: number, pattern: (i: nu
     for (let i = 0; i < total; i++) {
       const img = new Image();
       img.decoding = "async";
+      // @ts-expect-error fetchPriority is valid but not in TS lib yet
+      img.fetchPriority = i < 12 ? "high" : "low";
       img.src = baseUrl + pattern(i);
-      img.onload = onOne;
-      img.onerror = onOne;
-      imgs.push(img);
+      const finalize = () => {
+        if (typeof img.decode === "function") {
+          img.decode().then(bump).catch(bump);
+        } else {
+          bump();
+        }
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        finalize();
+      } else {
+        img.onload = finalize;
+        img.onerror = bump;
+      }
+      imgs[i] = img;
     }
     imagesRef.current = imgs;
 
@@ -32,5 +49,11 @@ export function useFrameSequence(baseUrl: string, total: number, pattern: (i: nu
     };
   }, [baseUrl, total, pattern]);
 
-  return { loaded, total, done, progress: (loaded / total) * 100, images: imagesRef };
+  return {
+    loaded,
+    total,
+    done,
+    progress: (loaded / total) * 100,
+    images: imagesRef,
+  };
 }
