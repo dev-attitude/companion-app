@@ -20,7 +20,7 @@ export function About() {
                   Est. 2025
                 </div>
                 <div className="display-font text-3xl md:text-4xl mt-2">
-                  OpenMind
+                  {siteConfig.communityName}
                 </div>
               </div>
             </div>
@@ -28,7 +28,7 @@ export function About() {
         </div>
         <div className="md:col-span-7">
           <p className="text-xs uppercase tracking-[0.3em] text-primary mb-5">
-            About OpenMind
+            About Me
           </p>
           <h2 className="display-font text-4xl md:text-6xl leading-[1.02] text-balance">
             {siteConfig.about.title}

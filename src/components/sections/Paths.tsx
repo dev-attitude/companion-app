@@ -7,15 +7,14 @@ export function Paths() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-primary mb-4">
-              Featured Learning Paths
+              Services
             </p>
             <h2 className="display-font text-4xl md:text-6xl leading-[1.02] max-w-2xl">
-              Pick your path. Ship in weeks.
+              What I do.
             </h2>
           </div>
           <p className="text-sm text-foreground/60 max-w-sm">
-            Each path is a curated curriculum of projects, lessons, and
-            community challenges built around real AI tooling.
+            End-to-end design and development for brands that want to stand out.
           </p>
         </div>
 
@@ -27,7 +26,7 @@ export function Paths() {
             >
               <div className="flex items-start justify-between">
                 <span className="text-primary text-xs font-semibold tracking-[0.25em]">
-                  PATH / {String(i + 1).padStart(2, "0")}
+                  SERVICE / {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="size-8 rounded-full border border-border grid place-items-center group-hover:border-primary group-hover:text-primary transition-colors">
                   <svg viewBox="0 0 24 24" className="size-3.5 fill-none stroke-current" strokeWidth="2">

@@ -6,10 +6,10 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <p className="text-xs uppercase tracking-[0.3em] text-primary mb-4">
-            Community Proof
+            Kind Words
           </p>
           <h2 className="display-font text-4xl md:text-6xl leading-[1.02] max-w-3xl">
-            Loved by builders worldwide.
+            Trusted by founders & teams.
           </h2>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">

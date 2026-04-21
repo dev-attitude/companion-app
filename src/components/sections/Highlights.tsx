@@ -6,10 +6,10 @@ export function Highlights() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <p className="text-xs uppercase tracking-[0.3em] text-primary mb-4">
-            Student Highlights
+            Selected Work
           </p>
           <h2 className="display-font text-4xl md:text-6xl leading-[1.02] max-w-3xl">
-            Real projects, shipped by the community.
+            Recent projects, shipped.
           </h2>
         </div>
 

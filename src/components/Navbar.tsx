@@ -19,17 +19,17 @@ export function Navbar() {
       >
         <a href="#" className="flex items-center gap-2.5 shrink-0">
           <div className="size-8 rounded-md bg-primary grid place-items-center accent-glow">
-            <span className="text-primary-foreground font-black text-sm">O</span>
+            <span className="text-primary-foreground font-black text-sm">F</span>
           </div>
           <span className="display-font text-base md:text-lg tracking-tight">
-            OpenMind
+            Friedrich Dikuwa
           </span>
         </a>
 
         <div className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.22em] text-foreground/70">
           <a href="#about" className="hover:text-primary transition-colors">About</a>
-          <a href="#paths" className="hover:text-primary transition-colors">Paths</a>
-          <a href="#community" className="hover:text-primary transition-colors">Community</a>
+          <a href="#paths" className="hover:text-primary transition-colors">Work</a>
+          <a href="#community" className="hover:text-primary transition-colors">Projects</a>
           <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
         </div>
 
@@ -37,7 +37,7 @@ export function Navbar() {
           href="#join"
           className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-primary-glow transition-colors accent-glow shrink-0"
         >
-          Join Now
+          Get in Touch
         </a>
       </nav>
     </header>

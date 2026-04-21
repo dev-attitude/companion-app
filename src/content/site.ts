@@ -1,23 +1,23 @@
 // ⚙️ EDIT THIS FILE TO CHANGE ALL SITE CONTENT
-// Community name, tagline, intro, accent color, themes, sections, etc.
+// Owner name, tagline, intro, accent color, services, projects, etc.
 
 export const siteConfig = {
   // Identity
-  communityName: "OpenMind Community",
-  introLine: "Hey, welcome to the",
-  tagline: "Build Stunning Websites & AI Apps Faster With AI.",
+  communityName: "Friedrich Dikuwa",
+  introLine: "Hey, I'm",
+  tagline: "Designing & Building Cinematic Web Experiences.",
   description:
-    "Learn how to combine design, automation, and AI to create modern, scroll-animated websites, internal tools, and full AI-driven products. No coding experience required.",
+    "Independent designer, Mobile Apps and web developer crafting scroll-driven websites, internal tools, and full-stack apps for ambitious brands.",
 
   // Theme
   accent: "orange" as const,
 
   // Hero skill highlights
   skills: [
-    { index: "01", label: "AI Website Building" },
-    { index: "02", label: "Animated Parallax" },
-    { index: "03", label: "AI-Assisted Web Apps" },
-    { index: "04", label: "Internal Tools Automation" },
+    { index: "01", label: "Web Design" },
+    { index: "02", label: "Parallax & Motion" },
+    { index: "03", label: "Web Apps" },
+    { index: "04", label: "Internal Tools" },
   ],
 
   // Parallax WebP frame sequence
@@ -29,13 +29,13 @@ export const siteConfig = {
     total: 192,
   },
 
-  // Vertical learning theme switcher (changes accent + label, demo)
+  // Vertical theme switcher (left rail)
   themes: [
-    { id: "websites", label: "Building Animated Websites" },
-    { id: "tools", label: "AI-Powered Internal Tools" },
-    { id: "apps", label: "AI-Assisted Web Apps" },
-    { id: "motion", label: "Motion Graphics for Web" },
-    { id: "vibecoding", label: "Complete Beginner Vibecoding Path" },
+    { id: "selected", label: "Selected Work" },
+    { id: "case", label: "Case Studies" },
+    { id: "motion", label: "Motion Reel" },
+    { id: "experiments", label: "Experiments" },
+    { id: "about", label: "About Me" },
   ],
 
   // Social
@@ -47,51 +47,51 @@ export const siteConfig = {
 
   // About section
   about: {
-    title: "Shaping the Future of AI-Powered Creation",
+    title: "Crafting digital products at the intersection of design and AI.",
     body:
-      "OpenMind is a global community where designers, founders, hobbyists and curious beginners learn to ship beautiful AI-powered products — no traditional coding required.",
+      "5+ years shipping interfaces for startups and studios — now blending AI tooling with cinematic design to build scroll-driven sites, internal tools, and full-stack apps for clients worldwide.",
     bullets: [
-      "Cinematic scroll-driven website design",
-      "AI-assisted full-stack web apps",
-      "Internal tool automation with AI",
-      "Vibecoding workflow for absolute beginners",
+      "Cinematic scroll-driven websites",
+      "Full-stack apps",
+      "Internal tools & dashboards",
+      "Brand motion & micro-interactions",
     ],
   },
 
-  // Featured Learning Paths
+  // Services (data key kept as `paths` to preserve structure)
   paths: [
     {
-      title: "Animated Websites",
-      desc: "Master scroll-controlled WebP sequences and cinematic motion.",
+      title: "Website Design",
+      desc: "Brand-led, conversion-focused websites with a cinematic edge.",
     },
     {
-      title: "AI Website Builders",
-      desc: "Use Lovable, Firebase Studio and Opal to ship in hours.",
+      title: "Web App Development",
+      desc: "Full-stack products built with modern frameworks and AI tooling.",
     },
     {
-      title: "Internal AI Tools",
-      desc: "Automate workflows with AI-powered dashboards and agents.",
+      title: "Internal Tools & Dashboards",
+      desc: "Custom dashboards and automations that replace bloated SaaS.",
     },
     {
-      title: "AI App Development",
-      desc: "Design and ship full-stack apps backed by modern AI APIs.",
+      title: "Motion & Interaction Design",
+      desc: "Purposeful, performant motion that brings interfaces to life.",
     },
     {
-      title: "Vibecoding for Hobbyists",
-      desc: "A relaxed, creative path to building real products with AI.",
+      title: "AI Integration",
+      desc: "Embed AI features — chat, search, automation — into real products.",
     },
     {
-      title: "Motion Graphics for Web",
-      desc: "Bring brands to life with purposeful, performant motion.",
+      title: "Creative Direction",
+      desc: "End-to-end art direction for digital launches and brand systems.",
     },
   ],
 
-  // Highlights
+  // Selected Projects
   highlights: [
-    { tag: "Google AI Studio", title: "Cinematic Portfolio" },
-    { tag: "Firebase Studio", title: "AI Internal Dashboard" },
-    { tag: "Opal", title: "Storyteller Microsite" },
-    { tag: "Motion", title: "Brand Motion Reel" },
+    { tag: "Studio Nord", title: "Brand Site" },
+    { tag: "Helix Labs", title: "AI Dashboard" },
+    { tag: "Forma", title: "Product Launch" },
+    { tag: "Atlas", title: "Motion Reel" },
   ],
 
   // Testimonials
@@ -100,52 +100,52 @@ export const siteConfig = {
       name: "Maya Lin",
       role: "Designer",
       quote:
-        "I built a scroll-animated portfolio in a weekend. The community is unreal.",
+        "Friedrich turned our rough vision into a site that feels like a film. Every detail considered.",
     },
     {
       name: "David Okafor",
       role: "Founder",
       quote:
-        "We replaced three SaaS tools with internal AI dashboards built here.",
+        "He shipped our MVP in three weeks. The AI workflow he uses is genuinely next-level.",
     },
     {
       name: "Sara Beltran",
-      role: "Hobbyist",
+      role: "CTO",
       quote:
-        "Zero coding background. Now I ship sites that look like agency work.",
+        "Our internal dashboard is faster and cleaner than the SaaS we replaced. Worth every cent.",
     },
     {
       name: "Ren Tanaka",
-      role: "Developer",
-      quote: "The vibecoding workflow completely changed how I prototype.",
+      role: "Producer",
+      quote: "Calm, fast, and obsessive about craft. Easiest collaborator I've worked with this year.",
     },
   ],
 
   // FAQ
   faq: [
     {
-      q: "Do I need coding skills?",
-      a: "No. OpenMind is built around AI-assisted vibecoding — anyone can ship real products from day one.",
+      q: "What services do you offer?",
+      a: "Website design, full-stack web apps, internal tools, motion design, AI integration, and creative direction.",
     },
     {
-      q: "What tools will I learn?",
-      a: "Lovable, Firebase Studio, Google AI Studio, Opal, and modern motion + design tools.",
+      q: "What's your process?",
+      a: "Discovery, rapid prototyping with AI tooling, design + build in tight loops, then a polished launch with handoff.",
     },
     {
-      q: "What is vibecoding?",
-      a: "A relaxed, conversation-driven way of building software where AI writes the code while you direct the vision.",
+      q: "Do you work with startups?",
+      a: "Yes — most of my clients are early-stage founders and small teams who need to ship fast without sacrificing craft.",
     },
     {
-      q: "Can complete beginners join?",
-      a: "Absolutely. Most of our community started with zero technical background.",
+      q: "How do we get started?",
+      a: "Send a short brief through the contact button. I'll reply within 48 hours with next steps and availability.",
     },
   ],
 
   // Final CTA
   finalCta: {
-    title: "Start Building Beautiful AI Websites Today",
-    primary: { label: "Join OpenMind Community", href: "#" },
-    secondary: { label: "Explore Courses", href: "#" },
+    title: "Have a project in mind? Let's build something memorable.",
+    primary: { label: "Start a Project", href: "#join" },
+    secondary: { label: "View Selected Work", href: "#community" },
   },
 };
 
