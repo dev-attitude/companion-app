@@ -1,45 +1,66 @@
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/content/site";
 import { SocialIcons } from "@/components/SocialIcons";
+import { useFrameSequence } from "@/hooks/useFrameSequence";
+import { ParallaxCanvas } from "@/components/ParallaxCanvas";
 
 interface ParallaxHeroProps {
   framesReady: boolean;
 }
 
-const SCROLL_DEPTH_VH = 300; // hero takes 4x viewport height
+const SCROLL_DEPTH_VH = 300;
 
 export function ParallaxHero({ framesReady }: ParallaxHeroProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [activeFrame, setActiveFrame] = useState(0);
+  const [displayFrame, setDisplayFrame] = useState(0);
+  const targetRef = useRef(0);
+  const currentRef = useRef(0);
 
+  // Re-acquire the same preloaded image cache (hook dedupes via browser cache)
+  const { images } = useFrameSequence(
+    siteConfig.frames.baseUrl,
+    siteConfig.frames.total,
+    siteConfig.frames.pattern
+  );
+
+  // Compute target frame (fractional) directly from scroll, no rounding.
   useEffect(() => {
     if (!framesReady) return;
-
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = sectionRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const total = el.offsetHeight - window.innerHeight;
-        const scrolled = Math.min(Math.max(-rect.top, 0), total);
-        const ratio = total > 0 ? scrolled / total : 0;
-        const idx = Math.min(
-          siteConfig.frames.total - 1,
-          Math.max(0, Math.round(ratio * (siteConfig.frames.total - 1)))
-        );
-        setActiveFrame(idx);
-      });
+    const compute = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      const ratio = total > 0 ? scrolled / total : 0;
+      targetRef.current = ratio * (siteConfig.frames.total - 1);
     };
-    onScroll();
+    compute();
+    const onScroll = () => compute();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
     };
+  }, [framesReady]);
+
+  // Smooth interpolation loop — eases currentFrame toward targetFrame every rAF.
+  useEffect(() => {
+    if (!framesReady) return;
+    let raf = 0;
+    const loop = () => {
+      const target = targetRef.current;
+      const current = currentRef.current;
+      const diff = target - current;
+      // critically-damped-ish easing; tweak 0.18 for snappier/softer
+      const next = Math.abs(diff) < 0.001 ? target : current + diff * 0.18;
+      currentRef.current = next;
+      setDisplayFrame(next);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
   }, [framesReady]);
 
   return (
@@ -51,20 +72,12 @@ export function ParallaxHero({ framesReady }: ParallaxHeroProps) {
     >
       {/* Sticky viewport */}
       <div className="sticky top-0 h-screen w-full overflow-hidden rounded-b-[32px] md:rounded-b-[48px] bg-black">
-        {/* Frame stack (opacity switching for max smoothness) */}
-        <div className="absolute inset-0">
-          {Array.from({ length: siteConfig.frames.total }).map((_, i) => (
-            <img
-              key={i}
-              src={siteConfig.frames.baseUrl + siteConfig.frames.pattern(i)}
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-              className="absolute inset-0 w-full h-full object-cover transition-opacity duration-100"
-              style={{ opacity: i === activeFrame ? 1 : 0 }}
-            />
-          ))}
-        </div>
+        {/* Canvas-based frame renderer with sub-frame blending */}
+        <ParallaxCanvas
+          images={images}
+          frame={displayFrame}
+          total={siteConfig.frames.total}
+        />
 
         {/* Vignette overlay */}
         <div className="absolute inset-0 vignette" />
